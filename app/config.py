@@ -17,6 +17,13 @@ class Settings(BaseSettings):
 
     cors_origins: str = "http://localhost:5174,http://localhost:4174"
     admin_api_key: str = ""
+    
+    # E-mail : copie de chaque demande
+    smtp_host: str = "smtp.gmail.com"
+    smtp_port: int = 587
+    smtp_user: str = ""
+    smtp_password: str = ""
+    notify_email: str = "farwamotez@gmail.com"
 
     @property
     def database_url(self) -> URL:
