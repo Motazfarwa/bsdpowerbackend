@@ -1,13 +1,14 @@
 import secrets
 from typing import Annotated
 
-from fastapi import APIRouter, Depends, Header, HTTPException, Query, status
+from fastapi import APIRouter, BackgroundTasks, Depends, Header, HTTPException, Query, status
 from sqlalchemy import select
 from sqlalchemy.orm import Session
 
 from ..config import settings
 from ..database import get_db
 from ..models import ContactMessage, QuoteRequest
+from ..notify import send_lead_email
 from ..schemas import ContactIn, ContactOut, Created, QuoteIn, QuoteOut
 
 router = APIRouter(prefix="/api/leads", tags=["leads"])
@@ -24,18 +25,20 @@ def require_admin(x_api_key: Annotated[str | None, Header()] = None) -> None:
 
 
 @router.post("/quote", response_model=Created, status_code=status.HTTP_201_CREATED)
-def create_quote(body: QuoteIn, db: Db):
+def create_quote(body: QuoteIn, db: Db, background_tasks: BackgroundTasks):
     row = QuoteRequest(**body.model_dump(exclude={"rgpd"}))
     db.add(row)
     db.commit()
+    background_tasks.add_task(send_lead_email, f"Nouvelle demande de devis DEV-{row.id:05d} – {body.nom}", body.model_dump())
     return Created(id=row.id)
 
 
 @router.post("/contact", response_model=Created, status_code=status.HTTP_201_CREATED)
-def create_contact(body: ContactIn, db: Db):
+def create_contact(body: ContactIn, db: Db, background_tasks: BackgroundTasks):
     row = ContactMessage(**body.model_dump(exclude={"rgpd"}))
     db.add(row)
     db.commit()
+    background_tasks.add_task(send_lead_email, f"Nouveau message de contact – {body.nom}", body.model_dump())
     return Created(id=row.id)
 
 
