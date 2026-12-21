@@ -23,7 +23,7 @@ class QuoteRequest(Base):
     modele: Mapped[str] = mapped_column(String(60))
     modele_autre: Mapped[str | None] = mapped_column(String(200))
     annee: Mapped[int] = mapped_column(Integer)
-    vin: Mapped[str | None] = mapped_column(String(17))
+    vin: Mapped[str | None] = mapped_column(String(32))
     reference: Mapped[str | None] = mapped_column(String(100))
     km: Mapped[int | None] = mapped_column(Integer)
     symptomes: Mapped[list[str]] = mapped_column(ARRAY(String(40)), server_default="{}")
