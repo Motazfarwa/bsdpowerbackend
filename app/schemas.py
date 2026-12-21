@@ -87,9 +87,7 @@ class QuoteIn(_Form):
         if v is None:
             return v
         v = re.sub(r"\s", "", str(v)).upper()
-        if not RX_VIN.match(v):
-            raise ValueError("Le VIN compte 17 caractères (sans I, O ni Q).")
-        return v
+        return v[:32] or None
 
     @field_validator("km", mode="before")
     @classmethod
