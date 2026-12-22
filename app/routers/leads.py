@@ -8,6 +8,7 @@ from sqlalchemy.orm import Session
 from ..config import settings
 from ..database import get_db
 from ..models import ContactMessage, QuoteRequest
+from ..crm_bridge import contact_to_lead, quote_to_lead
 from ..notify import send_lead_email
 from ..schemas import ContactIn, ContactOut, Created, QuoteIn, QuoteOut
 
@@ -30,6 +31,7 @@ def create_quote(body: QuoteIn, db: Db, background_tasks: BackgroundTasks):
     db.add(row)
     db.commit()
     background_tasks.add_task(send_lead_email, f"Nouvelle demande de devis DEV-{row.id:05d} – {body.nom}", body.model_dump())
+    background_tasks.add_task(quote_to_lead, row.id, body.model_dump(mode="json"))
     return Created(id=row.id)
 
 
@@ -39,6 +41,7 @@ def create_contact(body: ContactIn, db: Db, background_tasks: BackgroundTasks):
     db.add(row)
     db.commit()
     background_tasks.add_task(send_lead_email, f"Nouveau message de contact – {body.nom}", body.model_dump())
+    background_tasks.add_task(contact_to_lead, row.id, body.model_dump(mode="json"))
     return Created(id=row.id)
 
 
