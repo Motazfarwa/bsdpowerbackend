@@ -72,6 +72,6 @@ def quote_to_lead(row_id: int, data: dict) -> None:
 
 
 def contact_to_lead(row_id: int, data: dict) -> None:
-    push_lead(name=data.get("nom", ""), email=data.get("email", ""), phone=data.get("tel") or "", city="", vehicle="",
+    push_lead(name=data.get("nom", ""), email=data.get("email", ""), phone=data.get("tel") or "", city=data.get("cp") or "", vehicle="",
               source="contact", title=f"Message de contact : {data.get('objet', '')}", detail=data.get("message", ""),
               ref_type="contact", ref_id=row_id)
