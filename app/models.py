@@ -47,5 +47,6 @@ class ContactMessage(Base):
     nom: Mapped[str] = mapped_column(String(200))
     email: Mapped[str] = mapped_column(String(254))
     tel: Mapped[str | None] = mapped_column(String(30))
+    cp: Mapped[str | None] = mapped_column(String(10))
     objet: Mapped[str] = mapped_column(String(100))
     message: Mapped[str] = mapped_column(Text)
