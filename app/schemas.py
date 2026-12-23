@@ -123,6 +123,7 @@ class ContactIn(_Form):
     nom: Annotated[str, Field(min_length=2, max_length=200)]
     email: Annotated[str, Field(max_length=254)]
     tel: Annotated[str | None, Field(max_length=30)] = None
+    cp: Annotated[str | None, Field(max_length=10)] = None
     objet: Annotated[str, Field(max_length=100)] = "Question technique"
     message: Annotated[str, Field(min_length=10, max_length=5000)]
     rgpd: bool
@@ -169,5 +170,6 @@ class ContactOut(BaseModel):
     nom: str
     email: str
     tel: str | None
+    cp: str | None = None
     objet: str
     message: str
