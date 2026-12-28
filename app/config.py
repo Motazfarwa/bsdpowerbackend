@@ -23,7 +23,7 @@ class Settings(BaseSettings):
     smtp_port: int = 587
     smtp_user: str = ""
     smtp_password: str = ""
-    notify_email: str = "farwamotez@gmail.com"
+    notify_email: str = "hylecauto@gmail.com"
 
     @property
     def database_url(self) -> URL:
