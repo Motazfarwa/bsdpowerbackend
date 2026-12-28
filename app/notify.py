@@ -25,7 +25,7 @@ def send_lead_email(title: str, data: dict) -> None:
         lines.append(f"{key} : {value}")
 
     msg = EmailMessage()
-    msg["Subject"] = _one_line(title)[:150]
+    msg["Subject"] = ("[BsdEpower] " + _one_line(title))[:150]
     msg["From"] = f"BsdEpower <{settings.smtp_user}>"
     msg["To"] = settings.notify_email
     customer = _one_line(data.get("email"))
